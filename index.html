@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<title>BDO Dashboard — Snapshot</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  body { font-family: Arial, sans-serif; background:#f8fafc; margin:0; color:#111827; }
+  header { background:#0f172a; color:#fff; padding:20px; }
+  main { max-width:1200px; margin:0 auto; padding:20px; }
+  .grid { display:grid; gap:16px; grid-template-columns: 1fr 1fr; }
+  .card { background:#fff; border:1px solid #e5e7eb; border-radius:12px; padding:16px; }
+  .wide { grid-column: 1 / -1; }
+  .muted { color:#6b7280; font-size:12px; }
+  img { width:100%; height:auto; border:1px solid #e5e7eb; border-radius:8px; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { border:1px solid #e5e7eb; padding:8px 10px; text-align:center; }
+  th { background:#f3f4f6; }
+  @media (max-width: 1023px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>BDO Dashboard — Snapshot Estático</h1>
+<p class="muted">Gráficos e tabelas gerados no Colab e congelados para publicação.</p></header>
+
+<main>
+  <section class="grid">
+    <div class="card">
+      <h2>Pareto — Multiobjetivo por Fonte de Carbono</h2>
+      <img src="static/pareto_multi_fonte.png" alt="pareto_multi_fonte.png">
+      <div class="muted">static/pareto_multi_fonte.png</div>
+    </div>
+
+    <div class="card">
+      <h2>Barras — Condições Viáveis</h2>
+      <img src="static/barras_bdo_viavel.png" alt="barras_bdo_viavel.png">
+      <div class="muted">static/barras_bdo_viavel.png</div>
+    </div>
+
+    <div class="card">
+      <h2>Nitrogênio — Growth vs Piso de BDO</h2>
+      <img src="static/grafico_fontesN_growth_vs_BDOfloor.png" alt="fontesN_growth_vs_BDOfloor">
+      <div class="muted">static/grafico_fontesN_growth_vs_BDOfloor.png</div>
+    </div>
+
+    <div class="card">
+      <h2>Nitrogênio — Heatmap</h2>
+      <img src="static/grafico_fontesN_heatmap.png" alt="fontesN_heatmap">
+      <div class="muted">static/grafico_fontesN_heatmap.png</div>
+    </div>
+  </section>
+
+  <section class="card wide">
+    <h2>Tabelas (snapshot do SQLite)</h2>
+    <h3>resultados_bdo</h3>
+    <table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>fonte_carbono</th>
+      <th>knockouts</th>
+      <th>fluxo_BDO</th>
+      <th>fluxo_biomassa</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>glucose</td>
+      <td>nenhum</td>
+      <td>0.0</td>
+      <td>0.982372</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>PTAr</td>
+      <td>0.0</td>
+      <td>0.982372</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>LDH_D</td>
+      <td>0.0</td>
+      <td>0.982372</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>ALCD2x</td>
+      <td>0.0</td>
+      <td>0.982372</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>PTAr, LDH_D</td>
+      <td>0.0</td>
+      <td>0.982372</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>PTAr, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.982372</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>LDH_D, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.982372</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>PTAr, LDH_D, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.982372</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>nenhum</td>
+      <td>0.0</td>
+      <td>0.247199</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>PTAr</td>
+      <td>0.0</td>
+      <td>0.247199</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>LDH_D</td>
+      <td>0.0</td>
+      <td>0.247199</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>ALCD2x</td>
+      <td>0.0</td>
+      <td>0.247199</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>PTAr, LDH_D</td>
+      <td>0.0</td>
+      <td>0.247199</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>PTAr, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.247199</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>LDH_D, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.247199</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>PTAr, LDH_D, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.247199</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>nenhum</td>
+      <td>0.0</td>
+      <td>0.562790</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>PTAr</td>
+      <td>0.0</td>
+      <td>0.562790</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>LDH_D</td>
+      <td>0.0</td>
+      <td>0.562790</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>ALCD2x</td>
+      <td>0.0</td>
+      <td>0.562790</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>PTAr, LDH_D</td>
+      <td>0.0</td>
+      <td>0.562790</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>PTAr, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.562790</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>LDH_D, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.562790</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>PTAr, LDH_D, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.562790</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>nenhum</td>
+      <td>0.0</td>
+      <td>0.428468</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>PTAr</td>
+      <td>0.0</td>
+      <td>0.428468</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>LDH_D</td>
+      <td>0.0</td>
+      <td>0.399080</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>ALCD2x</td>
+      <td>0.0</td>
+      <td>0.428468</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>PTAr, LDH_D</td>
+      <td>0.0</td>
+      <td>0.399080</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>PTAr, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.428468</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>LDH_D, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.399080</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>PTAr, LDH_D, ALCD2x</td>
+      <td>0.0</td>
+      <td>0.399080</td>
+    </tr>
+  </tbody>
+</table>
+    <h3>multiobj_bdo</h3>
+    <table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>fonte_carbono</th>
+      <th>BDO_min_imposto</th>
+      <th>fluxo_biomassa_resultante</th>
+      <th>fluxo_BDO_realizado</th>
+      <th>viavel</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>glucose</td>
+      <td>0</td>
+      <td>699.022275</td>
+      <td>0.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>5</td>
+      <td>626.816292</td>
+      <td>5.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>10</td>
+      <td>645.706112</td>
+      <td>10.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>15</td>
+      <td>756.051853</td>
+      <td>15.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>20</td>
+      <td>891.233112</td>
+      <td>20.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>25</td>
+      <td>1026.711489</td>
+      <td>25.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>0</td>
+      <td>327.977516</td>
+      <td>0.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>5</td>
+      <td>290.359352</td>
+      <td>5.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>10</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>15</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>20</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>25</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>0</td>
+      <td>421.573080</td>
+      <td>0.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>5</td>
+      <td>420.117122</td>
+      <td>5.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>10</td>
+      <td>551.673798</td>
+      <td>10.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>15</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>20</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>25</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>0</td>
+      <td>382.308862</td>
+      <td>0.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>5</td>
+      <td>347.586962</td>
+      <td>5.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>10</td>
+      <td>444.973561</td>
+      <td>10.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>15</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>20</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>25</td>
+      <td>0.000000</td>
+      <td>0.0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+    <h3>condicoes_viaveis</h3>
+    <table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>fonte_carbono</th>
+      <th>BDO_min_imposto</th>
+      <th>fluxo_biomassa_resultante</th>
+      <th>fluxo_BDO_realizado</th>
+      <th>viavel</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>glucose</td>
+      <td>5</td>
+      <td>626.816292</td>
+      <td>5.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>10</td>
+      <td>645.706112</td>
+      <td>10.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>15</td>
+      <td>756.051853</td>
+      <td>15.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>20</td>
+      <td>891.233112</td>
+      <td>20.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glucose</td>
+      <td>25</td>
+      <td>1026.711489</td>
+      <td>25.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>acetate</td>
+      <td>5</td>
+      <td>290.359352</td>
+      <td>5.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>5</td>
+      <td>420.117122</td>
+      <td>5.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>glycerol</td>
+      <td>10</td>
+      <td>551.673798</td>
+      <td>10.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>5</td>
+      <td>347.586962</td>
+      <td>5.0</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>lactose</td>
+      <td>10</td>
+      <td>444.973561</td>
+      <td>10.0</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+    <h3>nitrogenio_multiobj</h3>
+    <table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>modo</th>
+      <th>fonte_N</th>
+      <th>BDO_flux</th>
+      <th>Biomass_flux</th>
+      <th>viavel</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>A_growth_floor→maxBDO</td>
+      <td>ammonium</td>
+      <td>0.000000e+00</td>
+      <td>0.000000</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>A_growth_floor→maxBDO</td>
+      <td>glutamate</td>
+      <td>0.000000e+00</td>
+      <td>0.000000</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>A_growth_floor→maxBDO</td>
+      <td>urea</td>
+      <td>0.000000e+00</td>
+      <td>0.000000</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥0.0</td>
+      <td>ammonium</td>
+      <td>0.000000e+00</td>
+      <td>0.925855</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥0.0</td>
+      <td>glutamate</td>
+      <td>0.000000e+00</td>
+      <td>0.925855</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥0.0</td>
+      <td>urea</td>
+      <td>1.140378e-16</td>
+      <td>0.000000</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥10.0</td>
+      <td>ammonium</td>
+      <td>1.000000e+01</td>
+      <td>0.657983</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥10.0</td>
+      <td>glutamate</td>
+      <td>1.000000e+01</td>
+      <td>0.925855</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥10.0</td>
+      <td>urea</td>
+      <td>1.000000e+01</td>
+      <td>0.000000</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥2.5</td>
+      <td>ammonium</td>
+      <td>2.500000e+00</td>
+      <td>0.903484</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥2.5</td>
+      <td>glutamate</td>
+      <td>2.500000e+00</td>
+      <td>0.925855</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥2.5</td>
+      <td>urea</td>
+      <td>2.500000e+00</td>
+      <td>0.000000</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥5.0</td>
+      <td>ammonium</td>
+      <td>5.000000e+00</td>
+      <td>0.823710</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥5.0</td>
+      <td>glutamate</td>
+      <td>5.000000e+00</td>
+      <td>0.925855</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>B_BDO≥5.0</td>
+      <td>urea</td>
+      <td>5.000000e+00</td>
+      <td>0.000000</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+  </section>
+</main>
+</body>
+</html>
